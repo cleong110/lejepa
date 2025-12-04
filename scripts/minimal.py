@@ -161,9 +161,15 @@ def main(cfg: DictConfig):
     cfg_dict = omegaconf.OmegaConf.to_container(
         cfg, resolve=True, throw_on_missing=True
     )
+    entity = cfg["wandb"]["entity"]
+    project = cfg["wandb"]["project"]
+
+    # remove wandb keys from config before initialize wandb
+    del cfg_dict["wandb"]
+
     wandb.init(
-        entity=cfg["wandb"]["entity"],
-        project=cfg["wandb"]["project"],
+        entity,
+        project,
         config=cfg_dict,
     )
     torch.manual_seed(0)
