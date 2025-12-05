@@ -1,7 +1,5 @@
-encoder:
-  type: vit_tiny_patch16_224
-  drop_path_rate: 0.1
-  img_size: 128
+defaults:
+  - encoder: vit_tiny # default choice
 wandb:
   project: "LeJEPA"
   entity: null
@@ -9,5 +7,6 @@ V: 4
 proj_dim: 16
 lr: 2e-3
 bs: 256
-epochs: 800
+epochs: 100
 lamb: 0.02
+torch_manual_seed: 0
