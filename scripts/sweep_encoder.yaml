@@ -2,8 +2,11 @@ program: minimal.py
 
 method: grid
 
-project: LeJEPA # ← add this
-# entity: entity_name_here # ← or omit
+project: LeJEPA
+
+metric:
+  name: test/acc
+  goal: maximize # accuracy should increase
 
 command:
   - ${env}
@@ -20,15 +23,21 @@ parameters:
       - vit_small_patch16_224
       - vit_tiny_patch16_224
       - tinynet_e
-      # - resnet50
-      # - resnet101
 
-  # Example optional sweeps —
-  # uncomment or extend as needed:
-  #
-  # lamb:
-  #   values: [0.01, 0.02, 0.05]
-  # V:
-  #   values: [4, 8]
-  # proj_dim:
-  #   values: [16, 32]
+  lamb:
+    values: [0.01, 0.02, 0.05]
+
+  V:
+    values: [4, 8]
+
+  proj_dim:
+    values: [16, 32]
+
+  lr:
+    values: [1e-3, 2e-3, 5e-4]
+
+  bs:
+    values: [128, 256]
+
+  epochs:
+    values: [100]
