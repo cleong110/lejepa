@@ -1,5 +1,5 @@
 defaults:
-  - encoder: vit_tiny # default choice
+  - encoder: vit_tiny_patch16_224 # default choice
 wandb:
   project: "LeJEPA"
   entity: null

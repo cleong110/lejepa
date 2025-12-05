@@ -161,6 +161,8 @@ def main(cfg: DictConfig):
     cfg_dict = omegaconf.OmegaConf.to_container(
         cfg, resolve=True, throw_on_missing=True
     )
+    if cfg_dict is None:
+        raise RuntimeError(f"Could not parse Config! cfg_dict is None, cfg is {cfg}")
     entity = cfg["wandb"]["entity"]
     project = cfg["wandb"]["project"]
 
@@ -172,7 +174,7 @@ def main(cfg: DictConfig):
         project,
         config=cfg_dict,
     )
-    torch.manual_seed(0)
+    torch.manual_seed(cfg["torch_manual_seed"])
 
     train_ds = HFDataset("train", V=cfg.V)
     test_ds = HFDataset("validation", V=1)
@@ -200,7 +202,7 @@ def main(cfg: DictConfig):
 
     scaler = GradScaler(enabled="cuda" == "cuda")
     # Training
-    for epoch in range(cfg.epochs):
+    for epoch in tqdm.tqdm(range(cfg.epochs), desc="Epoch"):
         net.train(), probe.train()
         for vs, y in tqdm.tqdm(train, total=len(train)):
             with autocast("cuda", dtype=torch.bfloat16):

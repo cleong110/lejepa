@@ -1,0 +1,34 @@
+program: minimal.py
+
+method: grid
+
+project: LeJEPA # ← add this
+# entity: entity_name_here # ← or omit
+
+command:
+  - ${env}
+  - python
+  - ${program}
+  - ${args_no_hyphens}
+
+parameters:
+  encoder.type:
+    values:
+      - mobilenetv3_small_050
+      - resnet34
+      - resnet18
+      - vit_small_patch16_224
+      - vit_tiny_patch16_224
+      - tinynet_e
+      # - resnet50
+      # - resnet101
+
+  # Example optional sweeps —
+  # uncomment or extend as needed:
+  #
+  # lamb:
+  #   values: [0.01, 0.02, 0.05]
+  # V:
+  #   values: [4, 8]
+  # proj_dim:
+  #   values: [16, 32]
